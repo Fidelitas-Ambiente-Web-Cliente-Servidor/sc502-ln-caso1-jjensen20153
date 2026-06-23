@@ -1,0 +1,243 @@
+:root {
+  /* ─── Paleta de colores ─────────────────────────
+     TODO: Podés cambiar estos valores para personalizar
+     el tema de tu restaurante
+  ─────────────────────────────────────────────── */
+  --color-primario:    #2C3E50;
+  --color-secundario:  #E67E22;
+  --color-fondo:       #FAF8F5;
+  --color-texto:       #333333;
+  --color-claro:       #FFFFFF;
+  --color-reserva-vip: #FFF3CD; /* fondo para grupos de 6+ personas */
+
+  --fuente-titulo: 'Playfair Display', serif;
+  --fuente-cuerpo: 'Lato', sans-serif;
+}
+
+/* ─── RESET Y BASE ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulo);
+}
+
+.header-restaurante {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+}
+
+
+.header-restaurante .lema {
+  font-style: italic;
+  opacity: 0.85;
+}
+ 
+h2 {
+  color: var(--color-primario);
+  font-weight: 700;
+}
+ 
+/* Filtros de categoría */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+ 
+.btn-filtro {
+  background-color: var(--color-claro);
+  border: 2px solid var(--color-primario);
+  color: var(--color-primario);
+  padding: 0.5rem 1.25rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+ 
+.btn-filtro:hover {
+  background-color: var(--color-reserva-vip);
+}
+ 
+/* Botón de categoría activa: se ve visualmente diferente */
+.btn-filtro.activo {
+  background-color: var(--color-secundario);
+  border-color: var(--color-secundario);
+  color: var(--color-claro);
+}
+ 
+/* Tarjetas de los platillos */
+.card-plato {
+  background-color: var(--color-claro);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid var(--color-secundario);
+  transition: transform 0.2s ease;
+}
+ 
+.card-plato:hover {
+  transform: translateY(-4px);
+}
+ 
+.card-plato h3 {
+  color: var(--color-primario);
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+ 
+.card-plato .descripcion {
+  color: #5c5c5c;
+  font-size: 0.92rem;
+  flex-grow: 1;
+}
+ 
+.card-plato .precio {
+  font-weight: 700;
+  color: var(--color-secundario);
+  font-size: 1.1rem;
+  margin-top: 0.6rem;
+}
+ 
+.card-plato .categoria {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  background-color: var(--color-fondo);
+  color: var(--color-primario);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  border: 1px solid var(--color-primario);
+  align-self: flex-start;
+}
+ 
+/* Formulario de reservas */
+#form-reserva {
+  background-color: var(--color-claro);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+ 
+.form-label {
+  font-weight: 600;
+  color: var(--color-primario);
+}
+ 
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 0.2rem rgba(230, 126, 34, 0.2);
+}
+ 
+/* Mensaje de error debajo de cada input */
+.error-campo {
+  color: #b3261e;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+ 
+/* Input con error: borde rojo */
+.input-invalido {
+  border-color: #b3261e !important;
+}
+ 
+.btn-enviar {
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+  border: none;
+  padding: 0.7rem 2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+ 
+.btn-enviar:hover:enabled {
+  background-color: #cf6c12;
+}
+ 
+.btn-enviar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+ 
+/* Tabla de reservas */
+.table {
+  background-color: var(--color-claro);
+  border-radius: 8px;
+  overflow: hidden;
+}
+ 
+.table thead {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+}
+ 
+.fila-reserva {
+  transition: background-color 0.2s ease;
+}
+ 
+/* Resaltado visual para reservas de 6 o más personas */
+.fila-reserva.grupo-grande {
+  background-color: var(--color-reserva-vip);
+  font-weight: 600;
+}
+ 
+/* Resumen de reservas */
+.resumen-reservas {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+}
+ 
+.resumen-reservas p {
+  margin: 0.3rem 0;
+  font-size: 1rem;
+}
+ 
+/* Footer */
+footer {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  font-size: 0.85rem;
+}
+ 
+/* Responsive básico */
+@media (max-width: 576px) {
+  .header-restaurante h1 {
+    font-size: 1.8rem;
+  }
+ 
+  .filtros {
+    flex-direction: column;
+    align-items: center;
+  }
+ 
+  .btn-filtro {
+    width: 80%;
+  }
+ 
+  #form-reserva {
+    padding: 1.25rem;
+  }
+}
